@@ -3,7 +3,7 @@
 #include "Physics.h"
 #include <iostream>
 
-Player::Player(Vector2 pos, int rad, float mass)
+Player::Player(Vector2 pos, float rad, float mass)
 	: m_body(pos, new CollisionCircle(rad), mass)
 {
 }
@@ -23,5 +23,5 @@ void Player::Update(float dt)
 
 void Player::Draw()
 {
-	DrawCircleV(m_body.m_pos, 50, BLUE); //Hard-coded the radius, how to get the radius without breaking encapsulation?
+	m_body.Draw(BLUE);
 }

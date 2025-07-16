@@ -3,7 +3,7 @@
 #include "Game.h"
 
 Game::Game()
-	: m_player({ 0.0f, 0.0f }, 50, 10)
+	: m_player({ 320.0f, 0.0f }, 50, 10)
 {
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 	InitWindow(640, 480, "Hello Raylib");

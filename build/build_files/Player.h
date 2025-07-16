@@ -7,7 +7,7 @@
 class Player
 {
 public:
-	Player(Vector2 pos, int rad, float mass);
+	Player(Vector2 pos, float rad, float mass);
 	~Player() = default;
 	void Update(float dt);
 	void Draw();
