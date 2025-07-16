@@ -8,10 +8,10 @@ class Player
 {
 public:
 	Player(Vector2 pos, int rad, float mass);
-	~Player();
+	~Player() = default;
 	void Update(float dt);
 	void Draw();
 
 private:
-	Body* m_body;
+	Body m_body;
 };
