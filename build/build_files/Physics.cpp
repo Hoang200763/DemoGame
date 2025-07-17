@@ -94,3 +94,8 @@ void Body::Draw(Color color)
 	DrawArrow({ m_pos }, Vector2Add(m_pos, m_vel), 10.0f, GREEN);
 	DrawArrow({ m_pos }, Vector2Add(m_pos, m_acc), 10.0f, RED);
 }
+
+Vector2 Body::GetPos()
+{
+	return m_pos;
+}

@@ -30,6 +30,14 @@ private:
 	float m_radius;
 };
 
+struct CollisionData
+{
+	CollisionShape* shape_a;
+	CollisionShape* shape_b;
+	float penetration;
+
+};
+
 class Body
 {
 public:
@@ -38,10 +46,10 @@ public:
 	void AddForce(Vector2 force);
 	void Gravity();
 	void Draw(Color color); //For debug purposes
-
-	Vector2 m_pos;
+	Vector2 GetPos();
 
 private:
+	Vector2 m_pos;
 	float m_mass;
 	Vector2 m_vel;
 	Vector2 m_acc;

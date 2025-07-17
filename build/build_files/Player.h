@@ -11,6 +11,7 @@ public:
 	~Player() = default;
 	void Update(float dt);
 	void Draw();
+	Vector2 GetPos();
 
 private:
 	Body m_body;

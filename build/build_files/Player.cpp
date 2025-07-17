@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include "Physics.h"
 #include <iostream>
+#include <raymath.h>
 
 Player::Player(Vector2 pos, float rad, float mass)
 	: m_body(pos, new CollisionCircle(rad), mass)
@@ -14,7 +15,10 @@ void Player::Update(float dt)
 	m_body.Gravity();
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
 	{
-		m_body.AddForce({ 0.0f, -50000.0f });
+		Vector2 mouse_to_player = 
+			Vector2Subtract({(float)GetScreenWidth()/2.0f, (float)GetScreenHeight()/2.0f},
+				GetMousePosition());
+		m_body.AddForce(Vector2Scale(mouse_to_player, 100.0f));
 	}
 
 	m_body.UpdateBody(dt);
@@ -24,4 +28,9 @@ void Player::Update(float dt)
 void Player::Draw()
 {
 	m_body.Draw(BLUE);
+}
+
+Vector2 Player::GetPos()
+{
+	return m_body.GetPos();
 }
