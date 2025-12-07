@@ -3,8 +3,8 @@
 #include "Physics.h"
 #include <iostream>
 
-Player::Player(Vector2 pos, float rad, float mass)
-	: m_body(pos, new CollisionCircle(rad), mass)
+Player::Player()
+	: m_body({ 320.0f, 0.0f }, new CollisionCircle(50), 10)
 {
 }
 
@@ -18,7 +18,6 @@ void Player::Update(float dt)
 	}
 
 	m_body.UpdateBody(dt);
-	std::cout << GetFPS() << std::endl;
 }
 
 void Player::Draw()
