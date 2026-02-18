@@ -12,10 +12,7 @@ public:
 	void Shutdown();
 
 private:
+	World world;
 	float delta_time;
 	float fixed_delta_time;
-	Player m_player;
-	Camera2D camera;
-	std::vector<Body> dy_bodies;
-	std::vector<Body> static_bodies;
 };
