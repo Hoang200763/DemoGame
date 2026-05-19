@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{b3cc2968-cf84-407b-8501-6d5ef5e789dd}</ProjectGuid>
+    <RootNamespace>Tileson</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\build\external\tileson\common\Base64.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\Base64Decompressor.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\DecompressorContainer.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\EnumBitflags.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\Enums.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\Lzma.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\tileson_forward.hpp" />
+    <ClInclude Include="..\build\external\tileson\common\Tools.hpp" />
+    <ClInclude Include="..\build\external\tileson\external\gason.hpp" />
+    <ClInclude Include="..\build\external\tileson\external\json11.hpp" />
+    <ClInclude Include="..\build\external\tileson\external\nlohmann.hpp" />
+    <ClInclude Include="..\build\external\tileson\external\picojson.hpp" />
+    <ClInclude Include="..\build\external\tileson\interfaces\IDecompressor.hpp" />
+    <ClInclude Include="..\build\external\tileson\interfaces\IJson.hpp" />
+    <ClInclude Include="..\build\external\tileson\json\Gason.hpp" />
+    <ClInclude Include="..\build\external\tileson\json\Json11.hpp" />
+    <ClInclude Include="..\build\external\tileson\json\NlohmannJson.hpp" />
+    <ClInclude Include="..\build\external\tileson\json\PicoJson.hpp" />
+    <ClInclude Include="..\build\external\tileson\misc\MemoryBuffer.hpp" />
+    <ClInclude Include="..\build\external\tileson\misc\MemoryStream.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\Color.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\FlaggedTile.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\ProjectData.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\ProjectFolder.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\ProjectPropertyTypes.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\Property.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\PropertyCollection.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\Rect.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\TileObject.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\Vector2.hpp" />
+    <ClInclude Include="..\build\external\tileson\objects\WorldMapData.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Animation.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Chunk.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Frame.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Grid.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Layer.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Map.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Object.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Project.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Terrain.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Text.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Tile.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\TiledClass.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\TiledEnum.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Tileset.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\Transformations.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\WangColor.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\WangSet.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\WangTile.hpp" />
+    <ClInclude Include="..\build\external\tileson\tiled\World.hpp" />
+    <ClInclude Include="..\build\external\tileson\tileson.h" />
+    <ClInclude Include="..\build\external\tileson\tileson_min.h" />
+    <ClInclude Include="..\build\external\tileson\tileson_parser.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
