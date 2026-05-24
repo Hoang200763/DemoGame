@@ -120,28 +120,32 @@ private:
 
 	std::vector<std::pair<Body*, Body*>> GetPairs()
 	{
-		std::vector<Body*> bodies;
 		std::vector<std::pair<Body*, Body*>> ret;
-		for (auto i = m_static_bodies.begin(); i != m_static_bodies.end(); i++)
-		{
-			bodies.push_back(i->get());
-		}
-		for (auto i = m_kinematic_bodies.begin(); i != m_kinematic_bodies.end(); i++)
-		{
-			bodies.push_back(i->get());
-		}
-		for (auto i = m_dynamic_bodies.begin(); i != m_dynamic_bodies.end(); i++)
-		{
-			bodies.push_back(i->get());
-		}
 
-		for (int i = 0; i < bodies.size(); i++)
+		for (int i = 0; i < m_dynamic_bodies.size(); i++)
 		{
-			for (int j = i+1; j < bodies.size(); j++)
+			for (int j = i+1; j < m_dynamic_bodies.size(); j++)
 			{
-				ret.push_back(std::pair<Body*, Body*> {bodies[i], bodies[j]});
+				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_dynamic_bodies[j].get()});
 			}
 		}
+
+		for (int i = 0; i < m_dynamic_bodies.size(); i++)
+		{
+			for (int j = 0; j < m_static_bodies.size(); j++)
+			{
+				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_static_bodies[j].get()});
+			}
+		}
+
+		for (int i = 0; i < m_dynamic_bodies.size(); i++)
+		{
+			for (int j = 0; j < m_kinematic_bodies.size(); j++)
+			{
+				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_kinematic_bodies[j].get()});
+			}
+		}
+
 		return ret;
 	}
 

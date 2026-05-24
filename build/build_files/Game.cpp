@@ -27,7 +27,7 @@ Game::Game():
 
 
 	Vector2 player_pos = { 320, 100 };
-	float player_size = 50.0f;
+	float player_size = 10.0f;
 
 	camera = { 0 };
 	camera.target = player_pos;
@@ -55,11 +55,11 @@ void Game::Update()
 		float dt = std::min(delta_time, fixed_delta_time);
 		delta_time -= dt;
 		//camera.target = player_body->GetPosition();
-		//float f = 5000.0f;
-		//if (IsKeyDown(KEY_A)) {player_body->AddForce({ -f, 0.0f });}
-		//if (IsKeyDown(KEY_D)) {player_body->AddForce({ f, 0.0f });}
-		//if (IsKeyDown(KEY_W)) {player_body->AddForce({ 0.0f, -f });}
-		//if (IsKeyDown(KEY_S)) {player_body->AddForce({ 0.0f, f });}
+		float f = 5000.0f;
+		if (IsKeyDown(KEY_A)) {player_body->AddForce({ -f, 0.0f });}
+		if (IsKeyDown(KEY_D)) {player_body->AddForce({ f, 0.0f });}
+		if (IsKeyDown(KEY_W)) {player_body->AddForce({ 0.0f, -f });}
+		if (IsKeyDown(KEY_S)) {player_body->AddForce({ 0.0f, f });}
 
 		world.UpdateWorld(dt);		
 	}
@@ -71,8 +71,9 @@ void Game::Draw()
 	ClearBackground(BLACK);
 	//BeginMode2D(camera);
 	tilemap.Draw();
-
-		world.DrawBodies();
+	CollisionCircle* c = dynamic_cast<CollisionCircle*>(player_body->GetShape().get());
+	DrawCircleV(player_body->GetPosition(), c->GetRadius(), WHITE);
+		//world.DrawBodies();
 	//EndMode2D();
 
 	EndDrawing();
