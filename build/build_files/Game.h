@@ -5,12 +5,12 @@
 #include <vector>
 #include <unordered_map>
 #include "tileson.h"
+#include "Tilemap.h"
 
 class Game
 {
 public:
 	Game();
-	~Game();
 	void Update();
 	void Draw();
 	void Shutdown();
@@ -21,9 +21,7 @@ private:
 	Camera2D camera;
 	float delta_time;
 	float fixed_delta_time;
-	tson::Tileson t;
-	std::unique_ptr<tson::Map> map;
-	std::unordered_map<std::string, Texture2D> tilesets;
+	Tilemap tilemap;
 
 	int screen_width;
 	int screen_height;

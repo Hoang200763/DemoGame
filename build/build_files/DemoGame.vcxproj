@@ -581,6 +581,7 @@
     <ClInclude Include="Physics.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Random.h" />
+    <ClInclude Include="Tilemap.h" />
     <ClInclude Include="UUID.h" />
   </ItemGroup>
   <ItemGroup>
@@ -589,6 +590,7 @@
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Sample.cpp" />
+    <ClCompile Include="Tilemap.cpp" />
     <ClCompile Include="UUID.cpp" />
   </ItemGroup>
   <ItemGroup>
