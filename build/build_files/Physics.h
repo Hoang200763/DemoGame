@@ -5,8 +5,10 @@
 #include <functional>
 #include <map>
 #include "UUID.h"
+#include "BroadPhase.h"
 
 #define gravity 100
+
 
 enum CollisionShapeType
 {
@@ -58,11 +60,13 @@ class Body
 {
 public:
 	Body(Vector2 pos, CollisionShape* shape, float mass, BodyType type, float restitution = 0);
+	~Body() = default;
 	void AddForce(Vector2 force);
 	void EnableGravity();
 	void DisableGravity();
 	void Draw(Color color); //TODO: Move this function elsewhere, reducing coupling.
 	Vector2 GetPosition() const { return m_pos; };
+	Vector2 GetNextPosition() const;
 	const std::unique_ptr<CollisionShape>& GetShape() const { return m_shape; };
 	float GetMass() const { return m_mass; };
 	float GetInvMass() const { return m_inv_mass; };
@@ -79,6 +83,7 @@ private:
 	float m_inv_mass;
 	const BodyType m_type;
 	float m_restitution;
+	float m_prev_dt; // Approximation for GetNextPostion()
 	Vector2 m_pos;
 	Vector2 m_vel;
 	Vector2 m_acc;
@@ -101,12 +106,15 @@ struct CollisionData
 class World
 {
 public:
-	World()
-	{
-	};
+	World() = default;
+	~World() = default;
 	Body* AddBody(Vector2 pos, CollisionShape* shape, float mass, bool is_kinematic = false, float restitution = 0); //How to prevent the passing of dangling pointers
 	void UpdateWorld(float dt); //Collision detection happens before or after
 	void DrawBodies(); // Debug purposes
+	void AddBroadPhase(std::unique_ptr<BroadPhase>& bp); // I don't know how to avoid double std::move here or anything for that matter
+	const std::vector<std::unique_ptr<Body>>* GetStaticBodies() const;
+	const std::vector<std::unique_ptr<Body>>* GetDynamicBodies() const;
+	const std::vector<std::unique_ptr<Body>>* GetKinematicBodies() const;
 
 private:
 	/*
@@ -114,60 +122,9 @@ private:
 	2. UUIDs are possibly redundant since we can use pointer as the object's id
 	*/
 
+
 	std::vector<std::unique_ptr<Body>> m_static_bodies;
 	std::vector<std::unique_ptr<Body>> m_kinematic_bodies;
 	std::vector<std::unique_ptr<Body>> m_dynamic_bodies;
-
-	std::vector<std::pair<Body*, Body*>> GetPairs()
-	{
-		std::vector<std::pair<Body*, Body*>> ret;
-
-		for (int i = 0; i < m_dynamic_bodies.size(); i++)
-		{
-			for (int j = i+1; j < m_dynamic_bodies.size(); j++)
-			{
-				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_dynamic_bodies[j].get()});
-			}
-		}
-
-		for (int i = 0; i < m_dynamic_bodies.size(); i++)
-		{
-			for (int j = 0; j < m_static_bodies.size(); j++)
-			{
-				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_static_bodies[j].get()});
-			}
-		}
-
-		for (int i = 0; i < m_dynamic_bodies.size(); i++)
-		{
-			for (int j = 0; j < m_kinematic_bodies.size(); j++)
-			{
-				ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies[i].get(), m_kinematic_bodies[j].get()});
-			}
-		}
-
-		return ret;
-	}
-
-	friend class BroadPhase;
+	std::vector<std::unique_ptr<BroadPhase>> m_broad_phases;
 };
-
-class Listener
-{
-public:
-	
-private:
-
-};
-
-//
-//class World
-//{
-//public:
-//	Body* AddBody(Vector2 pos, CollisionShape* shape, float mass, BodyType type);
-//	void UpdateBodies(); //check collision, resolve, update position
-//
-//private:
-//
-//	std::vector<std::unique_ptr<Body>> m_bodies;
-//};

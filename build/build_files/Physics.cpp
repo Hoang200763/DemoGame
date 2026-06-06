@@ -2,7 +2,7 @@
 #include <raylib.h>
 #include <raymath.h>
 #include <math.h>
-
+#include "BroadPhase.h"
 
 CollisionRect::CollisionRect(Vector2 size)
 {
@@ -31,7 +31,8 @@ Body::Body(Vector2 pos, CollisionShape* shape, float mass, BodyType type, float 
 	m_mass(mass),
 	m_shape(shape),
 	m_type(type),
-	m_restitution(restitution)
+	m_restitution(restitution),
+	m_prev_dt (60.0f)
 {
 	if (m_mass == 0)
 	{
@@ -43,6 +44,21 @@ Body::Body(Vector2 pos, CollisionShape* shape, float mass, BodyType type, float 
 	}
 	m_restitution = 0;
 	EnableGravity();
+}
+
+Vector2 Body::GetNextPosition() const
+{
+	Vector2 sum_forces = { 0.0f, 0.0f };
+	sum_forces = Vector2Add(sum_forces, { 0.0f, m_mass * m_g });
+	for (const auto& i : m_forces)
+	{
+		sum_forces = Vector2Add(sum_forces, i);
+	}
+	Vector2 acc = Vector2Scale(sum_forces, m_inv_mass);
+	Vector2 vel = Vector2Add(m_vel, Vector2Scale(acc, m_prev_dt));
+	Vector2 pos = Vector2Add(m_pos, Vector2Scale(vel, m_prev_dt));
+
+	return pos;
 }
 
 void Body::Integrate(float dt)
@@ -62,6 +78,7 @@ void Body::UpdateBody(float dt)
 	m_forces.clear();
 	m_acc = Vector2Scale(m_sum_forces, m_inv_mass);
 	Integrate(dt);
+	m_prev_dt = dt;
 }
 
 void Body::AddForce(Vector2 force)
@@ -327,15 +344,25 @@ Body* World::AddBody(Vector2 pos, CollisionShape* shape, float mass, bool is_kin
 
 void World::UpdateWorld(float dt)
 {
-	std::vector<std::pair<Body*, Body*>> pairs = GetPairs();
+	//std::vector<std::pair<Body*, Body*>> pairs = GetPairs();
 
-	for (int i = 0; i < pairs.size(); i++)
+	for (const auto& i : m_broad_phases)
 	{
-		CollisionData col_data = { pairs[i].first, pairs[i].second, 0, 0};
-		CheckCollision(col_data);
-		ResolveCollision(col_data);
-		PositionalCorrection(col_data);
+		i->GetPairs([this](Body* b1, Body* b2) {
+				CollisionData col_data = { b1, b2, 0, 0 };
+				CheckCollision(col_data);
+				ResolveCollision(col_data);
+				PositionalCorrection(col_data);
+			});
 	}
+
+	//for (int i = 0; i < pairs.size(); i++)
+	//{
+	//	CollisionData col_data = { pairs[i].first, pairs[i].second, 0, 0};
+	//	CheckCollision(col_data);
+	//	ResolveCollision(col_data);
+	//	PositionalCorrection(col_data);
+	//}
 
 	for (auto it = m_dynamic_bodies.begin(); it != m_dynamic_bodies.end(); it++)
 	{
@@ -345,6 +372,26 @@ void World::UpdateWorld(float dt)
 	{
 		it->get()->Integrate(dt);
 	}
+}
+
+const std::vector<std::unique_ptr<Body>>* World::GetStaticBodies() const
+{
+	return &m_static_bodies;
+}
+
+const std::vector<std::unique_ptr<Body>>* World::GetKinematicBodies() const
+{
+	return &m_kinematic_bodies;
+}
+
+const std::vector<std::unique_ptr<Body>>* World::GetDynamicBodies() const
+{
+	return &m_dynamic_bodies;
+}
+
+void World::AddBroadPhase(std::unique_ptr<BroadPhase>& bp)
+{
+	m_broad_phases.push_back(std::move(bp));
 }
 
 void World::DrawBodies()

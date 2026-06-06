@@ -5,6 +5,7 @@
 #include <raymath.h>
 #include <assert.h>
 #include "tileson.h"
+#include "BroadPhase.h"
 
 Game::Game():
 	delta_time(0.0f),
@@ -17,10 +18,10 @@ Game::Game():
 	fixed_delta_time = 1.0f / 60.0f;
 
 	tilemap.Load("D:/DEV/DemoGame/resources/map.json");
-
-	tilemap.GetTileLayer("outline", [this](const std::tuple<int, int>& tilepos, tson::Tile* tile)
+	Vector2 size;
+	tilemap.GetTileLayer("outline", [this, &size](const std::tuple<int, int>& tilepos, tson::Tile* tile)
 		{
-			Vector2 size = { tile->getTileSize().x, tile->getTileSize().y };
+			size = { (float)tile->getTileSize().x, (float)tile->getTileSize().y };
 			Vector2 pos = { std::get<0>(tilepos) * size.x, std::get<1>(tilepos) * size.y };
 			world.AddBody(pos, new CollisionRect{ size }, 0);
 		});
@@ -34,6 +35,9 @@ Game::Game():
 	camera.offset = { screen_width / 2.0f, screen_height / 2.0f };
 	camera.rotation = 0.0f;
 	camera.zoom = 1.0f;
+	
+	std::unique_ptr<BroadPhase> bp = std::make_unique<TileBasedBroadPhase>(&world, size.x, size.y);
+	world.AddBroadPhase(std::move(bp));
 
 	world.AddBody({ 120, 240 }, new CollisionRect{ {400.0f, 50.0f} }, 0.0f);
 	player_body = world.AddBody({ 320, 100 }, new CollisionCircle{ player_size }, 10.0f);
@@ -69,12 +73,9 @@ void Game::Draw()
 {
 	BeginDrawing();
 	ClearBackground(BLACK);
-	//BeginMode2D(camera);
 	tilemap.Draw();
 	CollisionCircle* c = dynamic_cast<CollisionCircle*>(player_body->GetShape().get());
 	DrawCircleV(player_body->GetPosition(), c->GetRadius(), WHITE);
-		//world.DrawBodies();
-	//EndMode2D();
 
 	EndDrawing();
 }

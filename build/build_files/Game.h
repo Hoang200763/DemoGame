@@ -3,9 +3,10 @@
 #include "Physics.h"
 #include "raylib.h"
 #include <vector>
-#include <unordered_map>
+#include <array>
 #include "tileson.h"
 #include "Tilemap.h"
+
 
 class Game
 {
@@ -17,11 +18,11 @@ public:
 
 private:
 	World world;
+	Tilemap tilemap;
 	Body* player_body;
 	Camera2D camera;
 	float delta_time;
 	float fixed_delta_time;
-	Tilemap tilemap;
 
 	int screen_width;
 	int screen_height;
