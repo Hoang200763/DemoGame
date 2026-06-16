@@ -37,6 +37,7 @@ Game::Game():
 	camera.zoom = 1.0f;
 	
 	std::unique_ptr<BroadPhase> bp = std::make_unique<TileBasedBroadPhase>(&world, size.x, size.y);
+	//std::unique_ptr<BroadPhase> bp = std::make_unique<DumBroadPhase>(&world);
 	world.AddBroadPhase(std::move(bp));
 
 	world.AddBody({ 120, 240 }, new CollisionRect{ {400.0f, 50.0f} }, 0.0f);

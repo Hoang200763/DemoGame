@@ -42,7 +42,6 @@ Body::Body(Vector2 pos, CollisionShape* shape, float mass, BodyType type, float 
 	{
 		m_inv_mass = 1 / m_mass;
 	}
-	m_restitution = 0;
 	EnableGravity();
 }
 
@@ -143,8 +142,8 @@ void Body::Draw(Color color)
 
 static void PositionalCorrection(CollisionData col_data)
 {
-	const float percent = 0.4;
-	const float slop = 0.05;
+	const float percent = 0.9;
+	const float slop = 0.01;
 	Vector2 correction = Vector2Scale(col_data.normal,
 		(std::max(col_data.penetration - slop, 0.0f) / (col_data.a->GetInvMass() + col_data.b->GetInvMass())) * percent);
 	col_data.a->SetPosition(col_data.a->GetPosition() - (Vector2Scale(correction, col_data.a->GetInvMass())));
