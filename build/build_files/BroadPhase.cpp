@@ -6,6 +6,12 @@ static int combine(const int left, const int right)
 	return right + left * std::pow(10, std::floor(std::log10(right)) + 1);
 }
 
+const std::vector<std::pair<Body*, Body*>>& BroadPhase::GetPairs()
+{
+	SearchPairs(m_pairs);
+	return m_pairs;
+}
+
 BroadPhase::BroadPhase(const World* world)
 {
 	m_world = world;
@@ -34,9 +40,8 @@ const std::vector<std::unique_ptr<Body>>* BroadPhase::GetDynamicBodies() const
 	return m_dynamic_bodies;
 }
 
-void DumBroadPhase::GetPairs(std::function<void(Body* b1, Body* b2)> it)
+void DumBroadPhase::SearchPairs(std::vector<std::pair<Body*, Body*>>& pair)
 {
-	std::vector<std::pair<Body*, Body*>> ret;
 	const std::vector<std::unique_ptr<Body>>* m_dynamic_bodies = GetDynamicBodies();
 	const std::vector<std::unique_ptr<Body>>* m_kinematic_bodies = GetKinematicBodies();
 	const std::vector<std::unique_ptr<Body>>* m_static_bodies = GetStaticBodies();
@@ -45,7 +50,7 @@ void DumBroadPhase::GetPairs(std::function<void(Body* b1, Body* b2)> it)
 	{
 		for (int j = i + 1; j < m_dynamic_bodies->size(); j++)
 		{
-			ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_dynamic_bodies->at(j).get()});
+			pair.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_dynamic_bodies->at(j).get()});
 		}
 	}
 
@@ -53,7 +58,7 @@ void DumBroadPhase::GetPairs(std::function<void(Body* b1, Body* b2)> it)
 	{
 		for (int j = 0; j < m_static_bodies->size(); j++)
 		{
-			ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_static_bodies->at(j).get()});
+			pair.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_static_bodies->at(j).get()});
 		}
 	}
 
@@ -61,21 +66,12 @@ void DumBroadPhase::GetPairs(std::function<void(Body* b1, Body* b2)> it)
 	{
 		for (int j = 0; j < m_kinematic_bodies->size(); j++)
 		{
-			ret.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_kinematic_bodies->at(j).get()});
+			pair.push_back(std::pair<Body*, Body*> {m_dynamic_bodies->at(i).get(), m_kinematic_bodies->at(j).get()});
 		}
-	}
-	std::sort(ret.begin(), ret.end(), [](const std::pair<Body*, Body*>& a, const std::pair<Body*, Body*>& b)
-		{
-			float length_a = Vector2Length(Vector2Subtract(a.first->GetPosition(), a.second->GetPosition()));
-			float length_b = Vector2Length(Vector2Subtract(b.first->GetPosition(), b.second->GetPosition()));
-			return length_a < length_b;
-		});
-	for (const auto& i : ret)
-	{
-		it(i.first, i.second);
 	}
 }
 
+// Assuming all static bodies are tile objects.
 TileBasedBroadPhase::TileBasedBroadPhase(const World* world, int tile_size_x, int tile_size_y)
 	:BroadPhase(world), m_tile_size_x(tile_size_x), m_tile_size_y(tile_size_y)
 {
@@ -89,7 +85,7 @@ TileBasedBroadPhase::TileBasedBroadPhase(const World* world, int tile_size_x, in
 	}
 	//std::sort(m_tiles.begin(), m_tiles.end(), [this](const std::pair<int, Body*>& a, const std::pair<int, Body*>& b)
 	//	{
-	//		Vector2 dynamic_a_tile = {
+	//		Vector2 dynamic_a_tile = { 
 	//			std::floor(a.second->GetPosition().x / m_tile_size_x),
 	//			std::floor(a.second->GetPosition().y / m_tile_size_y)
 	//		};
@@ -99,17 +95,18 @@ TileBasedBroadPhase::TileBasedBroadPhase(const World* world, int tile_size_x, in
 	//	});
 }
 
-void TileBasedBroadPhase::GetPairs(std::function<void(Body* b1, Body* b2)> it)
+void TileBasedBroadPhase::SearchPairs(std::vector<std::pair<Body*, Body*>>& pair)
 {
 	auto db = GetDynamicBodies();
 	for (int i = 0; i < db->size(); i++)
 	{
-		BPDynanamicVsTileWorld((*db)[i].get(), it);
+		BPDynanamicVsTileWorld((*db)[i].get(), pair);
 	}
 }
 
+
 //Check a dynamic bodies against a tile world
-void TileBasedBroadPhase::BPDynanamicVsTileWorld(Body* dynamic, std::function<void(Body* b1, Body* b2)> it)
+void TileBasedBroadPhase::BPDynanamicVsTileWorld(Body* dynamic, std::vector<std::pair<Body*, Body*>>& pair)
 {
 	Vector2 bounding_box_size = { 0 };
 	if (CollisionRect* r = dynamic_cast<CollisionRect*>(dynamic->GetShape().get()))
@@ -174,6 +171,6 @@ void TileBasedBroadPhase::BPDynanamicVsTileWorld(Body* dynamic, std::function<vo
 		});
 	for (const auto& i : list)
 	{
-		it(m_tiles[i], dynamic);
+		pair.push_back(std::pair<Body*, Body*> {m_tiles[i], dynamic	});
 	}
 }

@@ -7,7 +7,7 @@
 #include "UUID.h"
 #include "BroadPhase.h"
 
-#define gravity 100
+#define gravity 150
 
 
 enum CollisionShapeType
@@ -62,6 +62,7 @@ public:
 	Body(Vector2 pos, CollisionShape* shape, float mass, BodyType type, float restitution = 0);
 	~Body() = default;
 	void AddForce(Vector2 force);
+	void ApplyImpulse(Vector2 impulse);
 	void EnableGravity();
 	void DisableGravity();
 	void Draw(Color color); //TODO: Move this function elsewhere, reducing coupling.
@@ -71,6 +72,7 @@ public:
 	float GetMass() const { return m_mass; };
 	float GetInvMass() const { return m_inv_mass; };
 	Vector2 GetVelocity() const { return m_vel; };
+	Vector2 GetAcceleration() const { return m_acc; };
 	void SetVelocity(Vector2 vel) { m_vel = vel; };
 	float GetRestitution() const { return m_restitution; };
 	void SetPosition(Vector2 pos) { m_pos = pos; };
@@ -102,6 +104,8 @@ struct CollisionData
 	Vector2 normal;
 	float penetration;
 };
+
+// TODO: ADD FUNCTION FOR RETRIEVING A BODY
 
 class World
 {

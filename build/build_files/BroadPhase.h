@@ -17,7 +17,7 @@ class BroadPhase
 public:
 	BroadPhase(const World* world);
 	~BroadPhase() = default;
-	virtual void GetPairs(std::function<void(Body* b1, Body* b2)> it) = 0;
+	const std::vector<std::pair<Body*, Body*>>& GetPairs();
 	const World* GetWorld() const;
 	const std::vector<std::unique_ptr<Body>>* GetStaticBodies() const; // TODO: THIS SHOULD BE A VECTOR OF RAW POINTERS TO BODY
 	const std::vector<std::unique_ptr<Body>>* GetDynamicBodies() const;
@@ -27,13 +27,18 @@ private:
 	const std::vector<std::unique_ptr<Body>>* m_static_bodies;
 	const std::vector<std::unique_ptr<Body>>* m_dynamic_bodies;
 	const std::vector<std::unique_ptr<Body>>* m_kinematic_bodies;
+	std::vector<std::pair<Body*, Body*>> m_pairs;
+
+	virtual void SearchPairs(std::vector<std::pair<Body*, Body*>>& pair) = 0;
 };
 
 class DumBroadPhase : public BroadPhase
 {
 public:
 	using BroadPhase::BroadPhase;
-	void GetPairs(std::function<void(Body* b1, Body* b2)> it) override;
+	
+private:
+	void SearchPairs(std::vector<std::pair<Body*, Body*>>& pair) override;
 };
 
 struct Vector2int
@@ -65,9 +70,10 @@ class TileBasedBroadPhase : public BroadPhase
 {
 public:
 	TileBasedBroadPhase(const World* world, int tile_size_x, int tile_size_y);
-	void GetPairs(std::function<void(Body* b1, Body* b2)> it) override;
+
 private:
-	void BPDynanamicVsTileWorld(Body* dynamic, std::function<void(Body* b1, Body* b2)> it);
+	void BPDynanamicVsTileWorld(Body* dynamic, std::vector<std::pair<Body*, Body*>>& pair);
+	void SearchPairs(std::vector<std::pair<Body*, Body*>>& pair) override;
 
 	std::unordered_map<Vector2int, Body*> m_tiles;
 	int m_tile_size_x;

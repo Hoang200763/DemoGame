@@ -85,6 +85,11 @@ void Body::AddForce(Vector2 force)
 	m_forces.push_back(force);
 }
 
+void Body::ApplyImpulse(Vector2 impulse)
+{
+	m_vel = Vector2Add(m_vel, impulse);
+}
+
 void Body::EnableGravity()
 {
 	m_g = gravity;
@@ -142,8 +147,8 @@ void Body::Draw(Color color)
 
 static void PositionalCorrection(CollisionData col_data)
 {
-	const float percent = 0.9;
-	const float slop = 0.01;
+	const float percent = 0.5;
+	const float slop = 0.1;
 	Vector2 correction = Vector2Scale(col_data.normal,
 		(std::max(col_data.penetration - slop, 0.0f) / (col_data.a->GetInvMass() + col_data.b->GetInvMass())) * percent);
 	col_data.a->SetPosition(col_data.a->GetPosition() - (Vector2Scale(correction, col_data.a->GetInvMass())));
@@ -231,6 +236,7 @@ static bool CheckCollisionRectangleVsRectangle(CollisionData& collision_data)
 	return false;
 }
 
+//UNSTABLE
 static bool CheckCollisionRectangleVsCircle(CollisionData& collision_data)
 {
 	CollisionRect* rect;
@@ -289,6 +295,10 @@ static void ResolveCollision(CollisionData& collision_data)
 
 	Vector2 impulse = Vector2Scale(collision_data.normal, impulse_scalar);
 	collision_data.a->SetVelocity(Vector2Subtract(collision_data.a->GetVelocity(), Vector2Scale(impulse, collision_data.a->GetInvMass())));
+	if (collision_data.a->GetVelocity().x == 0 && collision_data.a->GetAcceleration().x == 0)
+	{
+		printf("lasjdfasldkf\n");
+	}
 	collision_data.b->SetVelocity(Vector2Add(collision_data.b->GetVelocity(), Vector2Scale(impulse, collision_data.b->GetInvMass())));
 }
 
@@ -343,26 +353,6 @@ Body* World::AddBody(Vector2 pos, CollisionShape* shape, float mass, bool is_kin
 
 void World::UpdateWorld(float dt)
 {
-	//std::vector<std::pair<Body*, Body*>> pairs = GetPairs();
-
-	for (const auto& i : m_broad_phases)
-	{
-		i->GetPairs([this](Body* b1, Body* b2) {
-				CollisionData col_data = { b1, b2, 0, 0 };
-				CheckCollision(col_data);
-				ResolveCollision(col_data);
-				PositionalCorrection(col_data);
-			});
-	}
-
-	//for (int i = 0; i < pairs.size(); i++)
-	//{
-	//	CollisionData col_data = { pairs[i].first, pairs[i].second, 0, 0};
-	//	CheckCollision(col_data);
-	//	ResolveCollision(col_data);
-	//	PositionalCorrection(col_data);
-	//}
-
 	for (auto it = m_dynamic_bodies.begin(); it != m_dynamic_bodies.end(); it++)
 	{
 		it->get()->UpdateBody(dt);
@@ -370,6 +360,18 @@ void World::UpdateWorld(float dt)
 	for (auto it = m_kinematic_bodies.begin(); it != m_kinematic_bodies.end(); it++)
 	{
 		it->get()->Integrate(dt);
+	}
+
+	for (const auto& i : m_broad_phases)
+	{
+		const auto& pairs = i->GetPairs();
+		for (const auto& j : pairs)
+		{
+			CollisionData col_data = { j.first, j.second, 0, 0};
+			bool check = CheckCollision(col_data);
+			ResolveCollision(col_data);
+			PositionalCorrection(col_data);
+		}
 	}
 }
 

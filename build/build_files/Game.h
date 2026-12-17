@@ -20,6 +20,8 @@ private:
 	World world;
 	Tilemap tilemap;
 	Body* player_body;
+	Body* platform;
+	Body* platform2;
 	Camera2D camera;
 	float delta_time;
 	float fixed_delta_time;
